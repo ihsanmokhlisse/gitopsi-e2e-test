@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: applications
+  namespace: argocd
+spec:
+  description: Application deployments
+  sourceRepos:
+    - '*'
+  destinations:
+    - namespace: '*'
+      server: '*'
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  roles:
+    - name: admin
+      description: Admin access to all applications in this project
+      policies:
+        - p, proj:applications:admin, applications, *, applications/*, allow
+        - p, proj:applications:admin, repositories, *, applications/*, allow
+        - p, proj:applications:admin, clusters, *, applications/*, allow
+        - p, proj:applications:admin, exec, *, applications/*, allow
+      groups:
+        - admin
+    - name: readonly
+      description: Read-only access to applications in this project
+      policies:
+        - p, proj:applications:readonly, applications, get, applications/*, allow
+      groups:
+        - readonly
+

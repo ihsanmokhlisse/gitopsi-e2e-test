@@ -1,0 +1,33 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: gitopsi-e2e-role
+  namespace: gitopsi-e2e-dev
+  labels:
+    app.kubernetes.io/name: gitopsi-e2e
+    app.kubernetes.io/env: dev
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "configmaps", "secrets"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: gitopsi-e2e-rolebinding
+  namespace: gitopsi-e2e-dev
+  labels:
+    app.kubernetes.io/name: gitopsi-e2e
+    app.kubernetes.io/env: dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: gitopsi-e2e-role
+subjects:
+  - kind: ServiceAccount
+    name: default
+    namespace: gitopsi-e2e-dev
+
